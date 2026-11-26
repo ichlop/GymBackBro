@@ -1,0 +1,29 @@
+# Java / Maven / Gradle
+target/
+build/
+.gradle/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Databases and local files
+*.db
+*.sqlite
+*.sqlite3
+*.mv.db
+*.trace.db
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
