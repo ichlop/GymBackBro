@@ -1,0 +1,123 @@
+/* Color scheme */
+:root {
+    --primary: #16A2AC;
+    --secondary: #128A94;
+    --accent: #FDC500;
+    --light: #DFF6F8;
+    --danger: #E63946;
+    --danger-dark: #B22234;
+    --success: #28A745;
+    --success-dark: #218838;
+}
+
+body {
+    background-color: var(--primary);
+    color: white;
+}
+
+.navbar {
+    background-color: var(--secondary) !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: white !important;
+    font-size: 1.5rem;
+}
+
+.navbar-brand span {
+    color: var(--accent);
+}
+
+.navbar-brand img {
+    height: 50px;
+    max-width: 150px;
+    object-fit: contain;
+}
+
+.container {
+    max-width: 1200px;
+    background: var(--light);
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    margin-top: 30px;
+}
+
+.hidden {
+    display: none;
+}
+
+.table {
+    background-color: white;
+    color: black;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.table th {
+    background-color: var(--secondary);
+    color: white;
+}
+
+.table td {
+    background-color: var(--light);
+    vertical-align: middle;
+}
+
+/* Role dropdown - fills the cell and uses smaller font */
+.table td select.form-control {
+    width: 100%;
+    min-width: 110px;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: black;
+}
+
+.btn-primary:hover {
+    background-color: #FFC107;
+    border-color: #FFC107;
+}
+
+.btn-success {
+    background-color: var(--success);
+    border-color: var(--success);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: var(--success-dark);
+    border-color: var(--success-dark);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-dark);
+    border-color: var(--danger-dark);
+}
+
+.delete-btn {
+    background-color: var(--danger);
+    color: white;
+    border: none;
+    padding: 3px 8px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.delete-btn:hover {
+    background-color: var(--danger-dark);
+}
+

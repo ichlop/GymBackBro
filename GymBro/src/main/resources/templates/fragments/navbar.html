@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- Reusable navbar fragment - include with: th:replace="fragments/navbar :: navbar(activeTab='home')" -->
+<nav th:fragment="navbar(activeTab='home')" class="navbar navbar-expand-lg bg-dark navbar-dark sticky-top">
+    <div class="container-fluid">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+            <img src="/images/logo.jpg" alt="BFit Logo" height="40" class="me-2">
+            <span>B<span style="color: #28a745;">Fit</span></span>
+        </a>
+        
+        <!-- Hamburger menu -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Navigation links -->
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeTab == 'home' ? 'active' : ''}" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeTab == 'about' ? 'active' : ''}" th:href="@{/about}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeTab == 'rooms' ? 'active' : ''}" th:href="@{/rooms}">Rooms</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeTab == 'trainers' ? 'active' : ''}" th:href="@{/trainers}">Trainers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeTab == 'contact' ? 'active' : ''}" th:href="@{/contact}">Contact</a>
+                </li>
+                <!-- Admin menu (if user is authenticated and is ADMIN) -->
+                <li class="nav-item" sec:authorize="hasAuthority('ADMIN')">
+                    <a class="nav-link" th:classappend="${activeTab == 'admin' ? 'active' : ''}" th:href="@{/admin/dashboard}">Admin</a>
+                </li>
+                <!-- Athlete menu (if user is authenticated and is ATHLETE) -->
+                <li class="nav-item" sec:authorize="hasAuthority('ATHLETE')">
+                    <a class="nav-link" th:classappend="${activeTab == 'athlete' ? 'active' : ''}" th:href="@{/athlete/dashboard}">Dashboard</a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Right side: Login/Logout button -->
+        <div class="ms-auto">
+            <div sec:authorize="isAnonymous()">
+                <a class="btn btn-outline-primary ms-2" th:href="@{/login}">Login/Signup</a>
+            </div>
+            <div sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger ms-2">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+</html>

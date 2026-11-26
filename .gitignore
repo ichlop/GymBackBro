@@ -27,3 +27,7 @@ application-local.properties
 # OS files
 .DS_Store
 Thumbs.db
+
+GymBro/target/
+GymBro/.idea/
+GymBro/build-exe/

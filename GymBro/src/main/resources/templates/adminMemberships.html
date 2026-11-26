@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <title>Admin Memberships</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/styleAdmRoom.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/admin/dashboard">B<span>Fit</span></a>
+        <span class="navbar-text">Manage Memberships</span>
+        <a href="/admin/dashboard" class="btn btn-secondary btn-sm ms-auto">← Back to Dashboard</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="text-center">Membership Management</h2>
+    
+    <div class="row">
+        <!-- Left: Membership Packages -->
+        <div class="col-md-6">
+            <h3>Membership Packages</h3>
+            <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addPackageModal">+ Add Package</button>
+            
+            <div id="packageList" class="list-group">
+                <!-- Packages will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Right: Assign Membership to Athlete -->
+        <div class="col-md-6">
+            <h3>Assign Membership to Athlete</h3>
+            
+            <div class="mb-3">
+                <label for="athleteSelect" class="form-label">Select Athlete</label>
+                <input type="text" id="athleteSearch" class="form-control mb-2" placeholder="Search athlete...">
+                <select id="athleteSelect" class="form-control mb-3" required>
+                    <option value="">-- Select Athlete --</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="packageSelect" class="form-label">Select Package</label>
+                <select id="packageSelect" class="form-control mb-3" required>
+                    <option value="">-- Select Package --</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="startDate" class="form-label">Start Date</label>
+                <input type="date" id="startDate" class="form-control" required>
+            </div>
+            
+            <button class="btn btn-success w-100" id="assignMembershipBtn">Assign Membership</button>
+            
+            <div id="assignmentMessage" class="mt-3"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Adding Package -->
+<div class="modal fade" id="addPackageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Membership Package</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addPackageForm">
+                    <div class="mb-3">
+                        <label for="packageName" class="form-label">Package Name</label>
+                        <input type="text" id="packageName" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="membershipType" class="form-label">Membership Type</label>
+                        <select id="membershipType" class="form-control" required>
+                            <option value="">-- Select Type --</option>
+                            <option value="PILATES_ONLY">Pilates Only</option>
+                            <option value="GROUP_PERSONAL_ONLY">Group Personal Only</option>
+                            <option value="OPENGYM_ONLY">Open Gym Only</option>
+                            <option value="PILATES_OPENGYM">Pilates + Unlimited Open Gym</option>
+                            <option value="PILATES_GROUP">Pilates + Group Personal</option>
+                            <option value="PILATES_GROUP_OPENGYM">Pilates + Group Personal + Unlimited Open Gym</option>
+                            <option value="GROUP_OPENGYM">Group Personal + Unlimited Open Gym</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="duration" class="form-label">Duration</label>
+                        <select id="duration" class="form-control" required>
+                            <option value="">-- Select Duration --</option>
+                            <option value="MONTHLY">Monthly</option>
+                            <option value="QUARTERLY">Quarterly (3 months)</option>
+                            <option value="SEMI_ANNUAL">Semi-Annual (6 months)</option>
+                            <option value="ANNUAL">Annual (12 months)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price (€)</label>
+                        <input type="number" id="price" class="form-control" step="0.01" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="pilatesVisits" class="form-label">Pilates Visits (optional)</label>
+                            <input type="number" id="pilatesVisits" class="form-control" min="0">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="groupVisits" class="form-label">Group Personal Visits (optional)</label>
+                            <input type="number" id="groupVisits" class="form-control" min="0">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea id="description" class="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" id="savePackageBtn">Save Package</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/csrf.js"></script>
+<script src="/js/scriptAdmMembership.js"></script>
+</body>
+</html>

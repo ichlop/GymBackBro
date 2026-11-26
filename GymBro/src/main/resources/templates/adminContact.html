@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <title>Admin - Edit Contact</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/styleAdmRoom.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/admin/dashboard">B<span>Fit</span></a>
+        <span class="navbar-text">Edit Contact Information</span>
+        <a href="/admin/dashboard" class="btn btn-secondary btn-sm ms-auto">← Back to Dashboard</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Edit Contact Information</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <form id="contactForm">
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="text" id="phone" class="form-control" placeholder="+30 2101234567" th:value="${contact?.phone}">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="info@bfit.com" th:value="${contact?.email}">
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <textarea id="address" class="form-control" rows="3" placeholder="Enter address..." th:text="${contact?.address}"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="workingHours" class="form-label">Working Hours</label>
+                    <textarea id="workingHours" class="form-control" rows="3" placeholder="Enter working hours..." th:text="${contact?.workingHours}"></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-success" id="saveBtn">Save Changes</button>
+                    <a href="/admin/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Alert placeholder -->
+<div id="alertContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/csrf.js"></script>
+<script>
+    function showAlert(message, type = 'info') {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+        alertDiv.role = 'alert';
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        `;
+        
+        const container = document.getElementById('alertContainer');
+        container.insertBefore(alertDiv, container.firstChild);
+        
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 3000);
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', function() {
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const workingHours = document.getElementById('workingHours').value.trim();
+
+        if (!phone || !email || !address || !workingHours) {
+            showAlert('Please fill all fields', 'warning');
+            return;
+        }
+
+        fetchWithCsrf('/admin/contact/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                phone: phone,
+                email: email,
+                address: address,
+                workingHours: workingHours
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showAlert('Contact information updated successfully!', 'success');
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            } else {
+                showAlert('Error: ' + data.message, 'danger');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showAlert('Error saving changes', 'danger');
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Επεξεργασία Πρόγραμμα</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #16A2AC;
+            color: white;
+        }
+        .navbar {
+            background-color: #128A94 !important;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+            font-size: 1.5rem;
+        }
+        .navbar-brand span {
+            color: #FDC500;
+        }
+        .schedule-container {
+            max-width: 1100px;
+            background: #DFF6F8;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 30px;
+        }
+        .schedule-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #128A94;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .table {
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .table th {
+            background-color: #128A94;
+            color: white;
+        }
+        .table td {
+            background-color: #DFF6F8;
+            vertical-align: middle;
+        }
+        .table td input {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 4px 8px;
+            width: 100%;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: #FDC500;
+            border-color: #FDC500;
+            color: black;
+        }
+        .btn-primary:hover {
+            background-color: #FFC107;
+            border-color: #FFC107;
+        }
+        .btn-danger {
+            background-color: #E63946;
+            border-color: #E63946;
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #B22234;
+            border-color: #B22234;
+        }
+        .success-msg {
+            color: #28A745;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/admin/dashboard}">B<span>Fit</span></a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="schedule-container">
+        <h2 class="schedule-title">Επεξεργασία Πρόγραμμα</h2>
+
+        <form th:action="@{/admin/schedule/update}" method="post">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                    <tr>
+                        <th>Ώρα \ Ημέρα</th>
+                        <th th:each="day : ${days}" th:text="${day}"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="hour : ${hours}">
+                        <td th:text="${hour}" class="fw-bold"></td>
+                        <td th:each="day : ${days}">
+                            <input type="text"
+                                   th:name="${day + '_' + hour}"
+                                   th:value="${scheduleMap[day + '_' + hour]?.activity}"/>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center mt-3">
+                <button type="submit" class="btn btn-primary btn-lg">Αποθήκευση</button>
+                <button type="button" class="btn btn-danger btn-lg ms-2" data-bs-toggle="modal" data-bs-target="#clearModal">
+                    Clear All
+                </button>
+            </div>
+        </form>
+
+        <!-- Clear All Confirmation Modal -->
+        <div class="modal fade" id="clearModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: #E63946; color: white;">
+                        <h5 class="modal-title">Καθαρισμός Προγράμματος</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p style="font-size: 1.05rem;">Θέλετε να καθαρίσω όλο το πρόγραμμα;</p>
+                        <p class="text-muted mb-0">Μπορείτε να το ξαναγεμίσετε όποτε θέλετε.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ακύρωση</button>
+                        <form id="clearForm" th:action="@{/admin/schedule/clear}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Ναι, Καθαρισμός</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${success}" class="success-msg">
+            Το πρόγραμμα ενημερώθηκε επιτυχώς!
+        </div>
+        <div th:if="${cleared}" class="success-msg" style="color: #E63946;">
+            Το πρόγραμμα καθαρίστηκε!
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

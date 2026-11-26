@@ -1,0 +1,101 @@
+/* Color scheme */
+:root {
+    --primary: #16A2AC;
+    --secondary: #128A94;
+    --accent: #FDC500;
+    --light: #DFF6F8;
+    --danger: #E63946;
+    --danger-dark: #B22234;
+}
+
+body {
+    background-color: var(--primary);
+    color: white;
+}
+
+.navbar {
+    background-color: var(--secondary) !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: white !important;
+    font-size: 1.5rem;
+}
+
+.navbar-brand span {
+    color: var(--accent);
+}
+
+.navbar-brand img {
+    height: 50px;
+    max-width: 150px;
+    object-fit: contain;
+}
+
+.container {
+    margin-top: 20px;
+}
+
+.list-group-item {
+    background-color: var(--secondary);
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+.list-group-item:hover {
+    background-color: var(--accent);
+    color: black;
+}
+
+.table {
+    background-color: white;
+    color: black;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.table th {
+    background-color: var(--secondary);
+    color: white;
+}
+
+.table td {
+    background-color: var(--light);
+}
+
+.modal-content {
+    background-color: var(--secondary);
+    color: white;
+    border-radius: 10px;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: black;
+}
+
+.btn-primary:hover {
+    background-color: #FFC107;
+    border-color: #FFC107;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-dark);
+    border-color: var(--danger-dark);
+}
+
+.btn-xs {
+    padding: 0.15rem 0.4rem !important;
+    font-size: 0.7rem !important;
+    border-radius: 3px;
+}
+
